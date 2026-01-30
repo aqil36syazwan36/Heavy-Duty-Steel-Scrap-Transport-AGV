@@ -1,0 +1,80 @@
+<sdf version='1.7'>
+  <world name='default'>
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <model name='pickup_zone'>
+      <static>1</static>
+      <pose>0 0 0.01 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>2 2 0.02</size></box></geometry><material><script><name>Gazebo/Green</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+
+    <model name='dropoff_zone'>
+      <static>1</static>
+      <pose>10 -10 0.01 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>2 2 0.02</size></box></geometry><material><script><name>Gazebo/Red</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+
+    <model name='wall_outer_left'>
+      <pose>-5 0 0.5 0 0 0</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 10 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 10 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='wall_outer_top'>
+      <pose>5 5 0.5 0 0 1.57</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 20 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 20 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='wall_outer_right'>
+      <pose>15 -5 0.5 0 0 0</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 20 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 20 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='wall_bottom_start'>
+      <pose>0 -5 0.5 0 0 1.57</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 10 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 10 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='wall_inner_left'>
+      <pose>5 -10 0.5 0 0 0</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 10 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 10 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='wall_bottom_new'>
+      <pose>10 -15 0.5 0 0 1.57</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 10 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 10 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+
+    <model name='gate1_top'>
+      <pose>5 3.5 0.5 0 0 0</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 3 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 3 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='gate1_bot'>
+      <pose>5 -3.5 0.5 0 0 0</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 3 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 3 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='gate2_left'>
+      <pose>6.5 -5 0.5 0 0 1.57</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 3 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 3 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='gate2_right'>
+      <pose>13.5 -5 0.5 0 0 1.57</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>0.2 3 1</size></box></geometry></collision><visual name='v'><geometry><box><size>0.2 3 1</size></box></geometry><material><script><name>Gazebo/White</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+
+    <model name='obstacle_box'>
+      <pose>2 2 0.5 0 0 0.5</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>1 1 1</size></box></geometry></collision><visual name='v'><geometry><box><size>1 1 1</size></box></geometry><material><script><name>Gazebo/Red</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='obstacle_cylinder'>
+      <pose>10 -2 0.5 0 0 0</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><cylinder><radius>0.5</radius><length>1</length></cylinder></geometry></collision><visual name='v'><geometry><cylinder><radius>0.5</radius><length>1</length></cylinder></geometry><material><script><name>Gazebo/Blue</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+    <model name='obstacle_sphere'>
+      <pose>10 -10 0.5 0 0 0</pose> <static>1</static>
+      <link name='link'><collision name='c'><geometry><sphere><radius>0.5</radius></sphere></geometry></collision><visual name='v'><geometry><sphere><radius>0.5</radius></sphere></geometry><material><script><name>Gazebo/Green</name><uri>__default__</uri></script></material></visual></link>
+    </model>
+
+    <physics type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    </world>
+</sdf>
